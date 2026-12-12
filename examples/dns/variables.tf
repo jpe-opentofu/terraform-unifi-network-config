@@ -1,0 +1,22 @@
+variable "unifi_api_url" {
+  description = "API URL for the controller."
+  type        = string
+}
+
+variable "unifi_api_key" {
+  description = "API key for the controller."
+  type        = string
+  sensitive   = true
+}
+
+variable "unifi_site" {
+  description = "Site to configure."
+  type        = string
+  default     = "default"
+}
+
+variable "unifi_allow_insecure" {
+  description = "Whether to allow insecure TLS connections."
+  type        = bool
+  default     = false
+}
