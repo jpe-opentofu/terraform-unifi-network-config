@@ -11,5 +11,11 @@ module "network" {
     unifi = unifi
   }
 
-  firewall_groups = var.firewall_groups
+  firewall_groups = {
+    example = {
+      name    = "example-group"
+      type    = "address-group"
+      members = ["192.0.2.0/24"]
+    }
+  }
 }
