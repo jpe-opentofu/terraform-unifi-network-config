@@ -26,6 +26,12 @@ run "maps_dns_record" {
     condition     = unifi_dns_record.this["example"].value == "192.0.2.10" && unifi_dns_record.this["example"].ttl == "300s"
     error_message = "The DNS record value should map from its input."
   }
+
+  # Marking non-secret attributes sensitive shows every existing record as changed.
+  assert {
+    condition     = !issensitive(unifi_dns_record.this["example"].name) && !issensitive(unifi_dns_record.this["example"].value)
+    error_message = "Non-secret DNS record attributes should not be marked sensitive."
+  }
 }
 
 run "maps_dynamic_dns" {

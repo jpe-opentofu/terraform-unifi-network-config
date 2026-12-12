@@ -75,8 +75,7 @@ variable "vpn_servers" {
     site = optional(string)
   }))
 
-  default   = {}
-  sensitive = true
+  default = {}
 
   validation {
     condition = alltrue([
@@ -115,5 +114,4 @@ variable "dns" {
     dns_records = {}
     dynamic_dns = {}
   }
-  sensitive = true
 }
