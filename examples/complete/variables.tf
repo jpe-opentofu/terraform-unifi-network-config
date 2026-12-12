@@ -21,11 +21,13 @@ variable "unifi_allow_insecure" {
 }
 
 variable "vpn_private_key" {
-  type      = string
-  sensitive = true
+  description = "WireGuard private key for the example VPN server."
+  type        = string
+  sensitive   = true
 }
 
 variable "ddns_password" {
-  type      = string
-  sensitive = true
+  description = "Password for the example dynamic DNS provider."
+  type        = string
+  sensitive   = true
 }
