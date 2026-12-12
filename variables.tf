@@ -77,6 +77,13 @@ variable "vpn_servers" {
 
   default   = {}
   sensitive = true
+
+  validation {
+    condition = alltrue([
+      for k, v in var.vpn_servers : v.subnet == null || cidrhost(v.subnet, 0) != split("/", v.subnet)[0]
+    ])
+    error_message = "VPN server subnets must use the gateway form with the first host address, for example 198.51.100.1/24, rather than the network address."
+  }
 }
 
 variable "dns" {

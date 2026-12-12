@@ -39,7 +39,7 @@ module "network" {
   vpn_servers = {
     example = {
       name   = "example-vpn"
-      subnet = "198.51.100.0/24"
+      subnet = "198.51.100.1/24"
       wireguard = {
         port = 51820
       }
