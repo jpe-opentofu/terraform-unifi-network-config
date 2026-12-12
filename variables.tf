@@ -7,6 +7,14 @@ variable "firewall_groups" {
   }))
 
   default = {}
+
+  validation {
+    condition = alltrue([
+      for k, g in var.firewall_groups :
+      contains(["address-group", "port-group", "ipv6-address-group"], g.type)
+    ])
+    error_message = "firewall_groups[*].type must be one of: address-group, port-group, ipv6-address-group."
+  }
 }
 
 variable "port_forwards" {
@@ -67,7 +75,8 @@ variable "vpn_servers" {
     site = optional(string)
   }))
 
-  default = {}
+  default   = {}
+  sensitive = true
 }
 
 variable "dns" {
@@ -76,9 +85,9 @@ variable "dns" {
     dns_records = map(object({
       name        = string
       value       = string
-      record_type = optional(string)
+      record_type = string
       enabled     = optional(bool)
-      ttl         = optional(number)
+      ttl         = optional(string)
       priority    = optional(number)
       port        = optional(number)
       weight      = optional(number)
@@ -99,4 +108,5 @@ variable "dns" {
     dns_records = {}
     dynamic_dns = {}
   }
+  sensitive = true
 }

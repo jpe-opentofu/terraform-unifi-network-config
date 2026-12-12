@@ -18,7 +18,7 @@ jobs:
     with:
       profile: tofu
       tofu_ci: true
-      tofu_working_directories: '[".", "examples/complete", "examples/firewall", "examples/port-forward", "examples/vpn", "examples/dns", "modules/firewall", "modules/port-forward", "modules/vpn", "modules/dns"]'
+      tofu_working_directories: '[".", "examples/basic", "examples/complete"]'
       tofu_engines: '["tofu", "terraform"]'
       tofu_test: true
       tofu_security_scan: true

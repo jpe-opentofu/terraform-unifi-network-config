@@ -1,16 +1,12 @@
 mock_provider "unifi" {}
 
 run "wireguard_server" {
-  module {
-    source = "./modules/vpn"
-  }
-
   command = plan
 
   variables {
     vpn_servers = {
-      remote-access = {
-        name   = "remote-access"
+      example = {
+        name   = "example-vpn"
         subnet = "192.0.2.0/24"
         wireguard = {
           port = 51820
@@ -20,7 +16,7 @@ run "wireguard_server" {
   }
 
   assert {
-    condition     = unifi_vpn_server.this["remote-access"].name == "remote-access"
+    condition     = unifi_vpn_server.this["example"].name == "example-vpn"
     error_message = "The input VPN server name should be planned on the resource."
   }
 }

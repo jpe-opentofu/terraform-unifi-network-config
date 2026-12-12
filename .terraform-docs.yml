@@ -1,7 +1,7 @@
 formatter: "markdown table"
 
 recursive:
-  enabled: true
+  enabled: false
   path: modules
 
 sort:

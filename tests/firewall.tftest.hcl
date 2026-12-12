@@ -3,14 +3,10 @@ mock_provider "unifi" {}
 run "maps_group_name" {
   command = plan
 
-  module {
-    source = "./modules/firewall"
-  }
-
   variables {
     firewall_groups = {
-      lan = {
-        name    = "lan"
+      example = {
+        name    = "example-group"
         type    = "address-group"
         members = ["192.0.2.0/24"]
       }
@@ -18,7 +14,7 @@ run "maps_group_name" {
   }
 
   assert {
-    condition     = unifi_firewall_group.this["lan"].name == "lan"
+    condition     = unifi_firewall_group.this["example"].name == "example-group"
     error_message = "The group name should map from its input."
   }
 }
@@ -26,14 +22,10 @@ run "maps_group_name" {
 run "rejects_invalid_group_type" {
   command = plan
 
-  module {
-    source = "./modules/firewall"
-  }
-
   variables {
     firewall_groups = {
-      lan = {
-        name    = "lan"
+      example = {
+        name    = "example-group"
         type    = "invalid"
         members = ["192.0.2.0/24"]
       }

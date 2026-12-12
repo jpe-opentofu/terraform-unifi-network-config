@@ -1,16 +1,7 @@
 # UniFi Network Configuration
 
-This OpenTofu and Terraform module combines reusable modules for firewall groups, port forwarding, VPN servers, and DNS configuration.
+This OpenTofu and Terraform module combines firewall groups, port forwarding, VPN servers, DNS records, and dynamic DNS configuration.
 Each root input defaults to an empty collection so configurations can enable only the sections they use.
-
-## Available submodules
-
-| Submodule | Purpose |
-| --- | --- |
-| `modules/firewall` | Configure firewall groups. |
-| `modules/port-forward` | Configure port forwarding. |
-| `modules/vpn` | Configure VPN servers. |
-| `modules/dns` | Configure DNS records and dynamic DNS. |
 
 ## Root module usage
 
@@ -23,16 +14,16 @@ module "network" {
   }
 
   firewall_groups = {
-    lan = {
-      name    = "lan"
+    example = {
+      name    = "example-group"
       type    = "address-group"
       members = ["192.0.2.0/24"]
     }
   }
 
   port_forwards = {
-    guest = {
-      name     = "guest"
+    example = {
+      name     = "example-forward"
       protocol = "tcp"
       wan = {
         ip_address = "198.51.100.10"
@@ -46,8 +37,8 @@ module "network" {
   }
 
   vpn_servers = {
-    iot = {
-      name   = "iot"
+    example = {
+      name   = "example-vpn"
       subnet = "198.51.100.0/24"
       wireguard = {
         port = 51820
@@ -57,33 +48,17 @@ module "network" {
 
   dns = {
     dns_records = {
-      lan = {
-        name        = "lan.example.com"
+      example = {
+        name        = "service.example.com"
         value       = "203.0.113.10"
         record_type = "A"
       }
     }
     dynamic_dns = {
-      iot = {
+      example = {
         service   = "example"
         host_name = "example.net"
       }
-    }
-  }
-}
-```
-
-## Submodule usage
-
-```hcl
-module "firewall" {
-  source = "git::https://github.com/jpe-opentofu/terraform-unifi-network-config.git//modules/firewall?ref=v0"
-
-  firewall_groups = {
-    lan = {
-      name    = "lan"
-      type    = "address-group"
-      members = ["203.0.113.0/24"]
     }
   }
 }
@@ -99,20 +74,23 @@ module "firewall" {
 
 ## Providers
 
-No providers.
+| Name | Version |
+| ---- | ------- |
+| unifi | >= 0.41 |
 
 ## Modules
 
-| Name | Source | Version |
-| ---- | ------ | ------- |
-| dns | ./modules/dns | n/a |
-| firewall | ./modules/firewall | n/a |
-| port\_forward | ./modules/port-forward | n/a |
-| vpn | ./modules/vpn | n/a |
+No modules.
 
 ## Resources
 
-No resources.
+| Name | Type |
+| ---- | ---- |
+| [unifi_dns_record.this](https://registry.terraform.io/providers/ubiquiti-community/unifi/latest/docs/resources/dns_record) | resource |
+| [unifi_dynamic_dns.this](https://registry.terraform.io/providers/ubiquiti-community/unifi/latest/docs/resources/dynamic_dns) | resource |
+| [unifi_firewall_group.this](https://registry.terraform.io/providers/ubiquiti-community/unifi/latest/docs/resources/firewall_group) | resource |
+| [unifi_port_forward.this](https://registry.terraform.io/providers/ubiquiti-community/unifi/latest/docs/resources/port_forward) | resource |
+| [unifi_vpn_server.this](https://registry.terraform.io/providers/ubiquiti-community/unifi/latest/docs/resources/vpn_server) | resource |
 
 ## Inputs
 
@@ -131,5 +109,5 @@ No resources.
 | firewall\_group\_ids | Firewall group IDs keyed by input identifier. |
 | port\_forward\_ids | Port-forward rule IDs keyed by input identifier. |
 | vpn\_server\_ids | VPN server IDs keyed by input identifier. |
-| vpn\_server\_public\_keys | WireGuard public keys keyed by input identifier. |
+| vpn\_server\_public\_keys | WireGuard public keys keyed by input identifier; null for other VPN types. |
 <!-- END_TF_DOCS -->

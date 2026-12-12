@@ -5,7 +5,7 @@ repos:
       - id: terraform_fmt
       - id: terraform_validate
       - id: terraform_tflint
-  # Runs once from the repository root so the recursive config reaches every submodule.
+  # Runs once from the repository root to update the root README.
   - repo: https://github.com/terraform-docs/terraform-docs
     rev: v0.22.0
     hooks:

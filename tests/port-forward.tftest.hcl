@@ -3,14 +3,10 @@ mock_provider "unifi" {}
 run "maps_forward_destination" {
   command = plan
 
-  module {
-    source = "./modules/port-forward"
-  }
-
   variables {
     port_forwards = {
       example = {
-        name     = "example"
+        name     = "example-forward"
         protocol = "tcp"
         wan = {
           ip_address = "198.51.100.10"

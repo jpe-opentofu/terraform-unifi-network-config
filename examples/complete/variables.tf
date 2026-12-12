@@ -12,7 +12,6 @@ variable "unifi_api_key" {
 variable "unifi_site" {
   description = "UniFi site to configure."
   type        = string
-  default     = "default"
 }
 
 variable "unifi_allow_insecure" {
@@ -30,8 +29,8 @@ variable "firewall_groups" {
   }))
 
   default = {
-    lan = {
-      name    = "lan"
+    example = {
+      name    = "example-group"
       type    = "address-group"
       members = ["192.0.2.0/24"]
     }
@@ -63,8 +62,8 @@ variable "port_forwards" {
   }))
 
   default = {
-    guest = {
-      name     = "guest"
+    example = {
+      name     = "example-forward"
       protocol = "tcp"
       wan = {
         ip_address = "198.51.100.10"
@@ -110,14 +109,15 @@ variable "vpn_servers" {
   }))
 
   default = {
-    iot = {
-      name   = "iot"
+    example = {
+      name   = "example-vpn"
       subnet = "198.51.100.0/24"
       wireguard = {
         port = 51820
       }
     }
   }
+  sensitive = true
 }
 
 variable "dns" {
@@ -126,9 +126,9 @@ variable "dns" {
     dns_records = map(object({
       name        = string
       value       = string
-      record_type = optional(string)
+      record_type = string
       enabled     = optional(bool)
-      ttl         = optional(number)
+      ttl         = optional(string)
       priority    = optional(number)
       port        = optional(number)
       weight      = optional(number)
@@ -147,17 +147,18 @@ variable "dns" {
 
   default = {
     dns_records = {
-      lan = {
-        name        = "lan.example.com"
+      example = {
+        name        = "service.example.com"
         value       = "203.0.113.10"
         record_type = "A"
       }
     }
     dynamic_dns = {
-      iot = {
+      example = {
         service   = "example"
         host_name = "example.net"
       }
     }
   }
+  sensitive = true
 }
