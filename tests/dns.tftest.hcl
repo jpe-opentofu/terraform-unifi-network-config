@@ -59,3 +59,24 @@ run "maps_dynamic_dns" {
     error_message = "The Dynamic DNS hostname should map from its input."
   }
 }
+
+run "complete_example_with_sensitive_secrets" {
+  command = plan
+
+  module {
+    source = "./examples/complete"
+  }
+
+  variables {
+    unifi_api_url   = "https://unifi.example.com"
+    unifi_api_key   = "x"
+    unifi_site      = "default"
+    vpn_private_key = "x"
+    ddns_password   = "x"
+  }
+
+  assert {
+    condition     = length(module.network.dns_record_ids) > 0
+    error_message = "A caller passing sensitive secrets should still plan its DNS records."
+  }
+}
